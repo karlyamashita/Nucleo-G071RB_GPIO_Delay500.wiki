@@ -5,7 +5,8 @@ Welcome to the Nucleo-G071RB_GPIO_Delay500 wiki!
   * PA10 = 1 for 500ms and then back to 0
 * When **Index** > 0 then PB12 = 1 
   * PA10 is no action
-
+* We use the System Tick so we don't need to duplicate a timer that does the same thing by interrupting every 1ms. No need to recreate the wheel.
+  * By using the System Tick and a TimerCallback driver, we avoid using a blocking delay.
 ### Truth Table
 Index | PC13 | PA2 | PA1 |  | PB12 | PA10 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -65,3 +66,8 @@ void GPIO_Check(InputStatus_t *input)
 	}
 }
 ```
+## Note: 
+* Remember that EXTI inputs need to have **NVIC enabled** in order for HAL callbacks to work.
+* Be sure to check **stm32g0xx_it.c** file for the call to **TimerCallbackTick(&timerCallback)**. 
+  * For your specific STM32, you'll need to add the same call.
+
