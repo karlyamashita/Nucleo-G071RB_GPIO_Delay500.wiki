@@ -40,16 +40,16 @@ By doing it with this approach, we can use a state machine to control the output
 ```
 void GPIO_Check(InputStatus_t *input)
 {
-	if(input->Byte.data[1] != input->Byte.data[0])
+	if(input->Byte.data[1] != input->Byte.data[0]) // check for change, else do nothing.
 	{
-		input->Byte.data[1] = input->Byte.data[0];
+		input->Byte.data[1] = input->Byte.data[0]; // copy current state to last state
 
-		switch(input->Byte.data[0])
+		switch(input->Byte.data[0]) // index of truth table
 		{
 		case 0:
-			PB12_On();
+			PB12_Off();
 			PA10_On();
-			TimerCallbackTimerStart(&timerCallback, PA10_Off, 500, TIMER_NO_REPEAT);
+			TimerCallbackTimerStart(&timerCallback, PA10_Off, 500, TIMER_NO_REPEAT); // start timer to turn off PA10
 			break;
 		case 1: // all other case, PA12 is off
 		case 2:
@@ -59,7 +59,7 @@ void GPIO_Check(InputStatus_t *input)
 		case 6:
 		case 7:
 		default:
-			PB12_Off();
+			PB12_On();
 			break;
 		}
 	}
