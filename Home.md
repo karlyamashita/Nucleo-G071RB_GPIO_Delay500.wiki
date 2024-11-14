@@ -36,3 +36,32 @@ typedef union
 	}Status;
 }InputStatus_t;
 ```
+By doing it with this approach, we can use a state machine to control the outputs
+```
+void GPIO_Check(InputStatus_t *input)
+{
+	if(input->Byte.data[1] != input->Byte.data[0])
+	{
+		input->Byte.data[1] = input->Byte.data[0];
+
+		switch(input->Byte.data[0])
+		{
+		case 0:
+			PB12_On();
+			PA10_On();
+			TimerCallbackTimerStart(&timerCallback, PA10_Off, 500, TIMER_NO_REPEAT);
+			break;
+		case 1: // all other case, PA12 is off
+		case 2:
+		case 3:
+		case 4:
+		case 5:
+		case 6:
+		case 7:
+		default:
+			PB12_Off();
+			break;
+		}
+	}
+}
+```
