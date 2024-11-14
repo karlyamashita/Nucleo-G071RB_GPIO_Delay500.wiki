@@ -17,3 +17,22 @@ Index | PC13 | PA2 | PA1 |  | PB12 | PA10 |
 5 | 1 | 0 | 1 |  | 1 | x
 6 | 1 | 1 | 0 |  | 1 | x
 7 | 1 | 1 | 1 |  | 1 | x
+
+### Create Data structure
+We represent the input pins in a binary structure to match the look-up table.
+```
+typedef union
+{
+	struct
+	{
+		uint8_t data[2]; // byte 0 is current state, byte 1 is last state
+	}Byte;
+	struct
+	{
+		uint8_t pa1:1;
+		uint8_t pa2:1;
+		uint8_t pc13:1;
+		uint8_t :5;
+	}Status;
+}InputStatus_t;
+```
