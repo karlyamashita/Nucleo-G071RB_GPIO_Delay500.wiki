@@ -37,7 +37,7 @@ typedef union
 	}Status;
 }InputStatus_t;
 ```
-By doing it with this approach, we can use a state machine to control the outputs. This avoids having to use nested if-else.
+By doing it with this approach, we can use a state machine to control the outputs. This avoids having to use nested if-else to determine the pin states.
 ```
 void GPIO_Check(InputStatus_t *input)
 {
