@@ -68,6 +68,7 @@ void GPIO_Check(InputStatus_t *input)
 ```
 ## Note: 
 * Remember that EXTI inputs need to have **NVIC enabled** in order for HAL callbacks to work.
+  * The EXTI pin mode needs to be **External Interrupt Mode with Rising and Falling edge trigger detection**
 * Be sure to check **stm32g0xx_it.c** file for the call to **TimerCallbackTick(&timerCallback)**. 
-  * For your specific STM32, you'll need to add the same call.
+  * For your STM32 that you're using, you'll need to add the same call in your specific stm32xxxx_it.c file.
 
